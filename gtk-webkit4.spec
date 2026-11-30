@@ -27,7 +27,7 @@ Summary(pl.UTF-8):	Port osadzalnego komponentu WWW WebKit do GTK+ 3
 Name:		gtk-webkit4
 # 2.50.x is the last with webkit2gtk-4.0 library (gtk+3/libsoup-2 variant); other variants continuation in gtk-webkit4.1.spec
 Version:	2.50.6
-Release:	3
+Release:	4
 License:	BSD-like
 Group:		X11/Libraries
 Source0:	https://webkitgtk.org/releases/webkitgtk-%{version}.tar.xz
@@ -110,7 +110,8 @@ BuildRequires:	rpmbuild(macros) >= 2.029
 BuildRequires:	ruby >= 1:2.5
 BuildRequires:	ruby-modules >= 1:2.5
 %if "%{ruby_version}" >= "3.0"
-BuildRequires:	ruby-getoptlong
+# ruby-getoptlong or ruby-bundled-gems
+BuildRequires:	rubygem(getoptlong)
 %endif
 BuildRequires:	sqlite3-devel >= 3
 %{?with_sysprof:BuildRequires:	sysprof-devel >= 3.38}
