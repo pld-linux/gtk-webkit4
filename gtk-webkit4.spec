@@ -27,7 +27,7 @@ Summary(pl.UTF-8):	Port osadzalnego komponentu WWW WebKit do GTK+ 3
 Name:		gtk-webkit4
 # 2.50.x is the last with webkit2gtk-4.0 library (gtk+3/libsoup-2 variant); other variants continuation in gtk-webkit4.1.spec
 Version:	2.50.6
-Release:	4
+Release:	5
 License:	BSD-like
 Group:		X11/Libraries
 Source0:	https://webkitgtk.org/releases/webkitgtk-%{version}.tar.xz
@@ -109,6 +109,7 @@ BuildRequires:	rpm-build >= 4.6
 BuildRequires:	rpmbuild(macros) >= 2.029
 BuildRequires:	ruby >= 1:2.5
 BuildRequires:	ruby-modules >= 1:2.5
+BuildRequires:	ruby-rubygems
 %if "%{ruby_version}" >= "3.0"
 # ruby-getoptlong or ruby-bundled-gems
 BuildRequires:	rubygem(getoptlong)
@@ -206,6 +207,8 @@ Dokumentacja API portu WebKitu do GTK+ 3.
 %patch -P5 -p1
 
 %build
+# PLD ruby has rubygems disabled and getoptlong for 3.x is provided by bundled gems package
+export RUBYOPT="-rrubygems"
 CXXFLAGS="%{rpmcxxflags} -DNDEBUG %{?with_lowmem:--param ggc-min-expand=20 --param ggc-min-heapsize=65536}"
 %cmake -B build-soup2 \
 	-DENABLE_GEOLOCATION=ON \
